@@ -110,7 +110,7 @@ def run_once(args):
         return
 
     print(f"{len(books)} item(s) in progress")
-    sent = skipped = failed = 0
+    sent = skipped = left = failed = 0
     for b in books:
         hrs = int(b["seconds"] // 3600)
         mins = int((b["seconds"] % 3600) // 60)
@@ -120,7 +120,12 @@ def run_once(args):
             continue
 
         status, body = push(args.endpoint, args.token, b)
-        if status == 200:
+        if status == 200 and body.get("saved") is False:
+            # A book you own and have not started, which this push does not
+            # start: at its beginning or its end.
+            print(f"  left as is  {label}  (owned, not started: start it in paperbackd)")
+            left += 1
+        elif status == 200:
             tag = "added" if body.get("added") else "ok"
             pos = (f"{body['progressPct']}%" if body.get("progressPct") is not None
                    else f"page {body.get('currentPage')}")
@@ -139,7 +144,7 @@ def run_once(args):
         time.sleep(6)
 
     if not args.dry_run:
-        print(f"sent {sent}, no match {skipped}, failed {failed}")
+        print(f"sent {sent}, left as is {left}, no match {skipped}, failed {failed}")
 
 
 def main():
