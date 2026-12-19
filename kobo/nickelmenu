@@ -1,0 +1,8 @@
+# paperbackd: send your reading progress over wifi.
+# Installed as .adds/nm/paperbackd by the zip; NickelMenu reads every file in .adds/nm.
+# nickel_wifi does not wait for a connection: paperbackd-sync waits for it.
+# cmd_output's timeout must stay under 10000; the program reports at 8 s.
+menu_item:main:Sync to paperbackd:nickel_wifi:autoconnect
+  chain_always:cmd_output:9500:/mnt/onboard/.adds/paperbackd/paperbackd-sync
+menu_item:reader:Sync to paperbackd:nickel_wifi:autoconnect
+  chain_always:cmd_output:9500:/mnt/onboard/.adds/paperbackd/paperbackd-sync

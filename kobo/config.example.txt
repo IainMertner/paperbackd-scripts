@@ -1,0 +1,11 @@
+# Copy this file to config.txt, in this folder, and paste your sync token
+# below. It is on paperbackd's settings page, under sync. Keep it private:
+# anyone with it can move your reading progress.
+token = PASTE_YOUR_TOKEN_HERE
+
+# Leave this off. It also sends every book the Kobo has as finished, and
+# each one not in your paperbackd library is added as currently reading,
+# in your library and your friends' feeds. It gains only the last few
+# percent of a book you have finished, which finishing it in paperbackd
+# sets anyway.
+# include_finished = yes

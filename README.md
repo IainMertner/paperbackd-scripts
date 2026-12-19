@@ -49,6 +49,9 @@ Kobo has as finished are not sent: finishing a book is done in paperbackd.
 To update, unzip a newer release over the old one. Your `config.txt` is kept.
 To remove it, delete `.adds/paperbackd` and `.adds/nm/paperbackd`.
 
+The source is in `kobo/`, beside this README; `kobo/build.sh` makes the zip
+(it needs [Go](https://go.dev/)).
+
 ## Audiobookshelf
 
 Has a real API, so this can run unattended. It needs Python 3 and `requests`
@@ -94,8 +97,8 @@ https://syncprogress-y6xs6qzssa-nw.a.run.app
 
 If it's ever redeployed to a different region the URL changes — take the new one
 from what `firebase deploy --only functions -P prod` prints, and put it in
-`DEFAULT_ENDPOINT` in `audiobookshelf-sync.py` (or pass `--endpoint`), and in
-`endpoint =` in the Kobo's `config.txt`.
+`DEFAULT_ENDPOINT` in `audiobookshelf-sync.py` and `defaultEndpoint` in
+`kobo/main.go` (or `--endpoint`, or `endpoint =` in the Kobo's `config.txt`).
 Don't reconstruct it: these are 2nd-gen functions served from Cloud Run, so they
 don't use the older `https://<region>-<project>.cloudfunctions.net/<name>`
 pattern.
