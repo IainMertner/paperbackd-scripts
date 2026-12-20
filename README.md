@@ -95,19 +95,9 @@ endpoint:
 https://syncprogress-y6xs6qzssa-nw.a.run.app
 ```
 
-If it's ever redeployed to a different region the URL changes — take the new one
-from what `firebase deploy --only functions -P prod` prints, and put it in
-`DEFAULT_ENDPOINT` in `audiobookshelf-sync.py` and `defaultEndpoint` in
-`kobo/main.go` (or `--endpoint`, or `endpoint =` in the Kobo's `config.txt`).
-Don't reconstruct it: these are 2nd-gen functions served from Cloud Run, so they
-don't use the older `https://<region>-<project>.cloudfunctions.net/<name>`
-pattern.
-
-The function is deployed to `europe-west2` (London), set in
-`functions/index.js`. Worth keeping that in step with wherever Firestore lives
-rather than with where you are: one push is a single request but several
-Firestore round trips inside the function, so proximity to the database
-matters more. Check under **Firebase console → Firestore → Location**.
+If paperbackd ever moves it, a new release of these scripts carries the new
+address; `--endpoint`, or `endpoint =` in the Kobo's `config.txt`, points an
+older copy at it.
 
 ## Anything else
 
